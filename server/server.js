@@ -3,6 +3,7 @@ import RateLimit from "express-rate-limit";
 import {fileURLToPath} from "url";
 import path, {dirname} from "path";
 import http from "http";
+import staticCompression from "./compression.js";
 
 export default class PairDropServer {
 
@@ -33,6 +34,7 @@ export default class PairDropServer {
         const __dirname = dirname(__filename);
 
         const publicPathAbs = path.join(__dirname, '../public');
+        app.use(staticCompression(publicPathAbs));
         app.use(express.static(publicPathAbs));
 
         if (conf.debugMode && conf.rateLimit) {
