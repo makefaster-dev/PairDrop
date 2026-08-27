@@ -108,8 +108,22 @@ class PairDrop {
     loadDeferredAssets() {
         const stylePromises = this.deferredStyles.map(url => this.loadAndApplyStylesheet(url));
         const scriptPromises = this.deferredScripts.map(url => this.loadAndApplyScript(url));
+        const overlayPromise = this.loadOverlayMarkup("overlays.html");
 
-        return Promise.all([...stylePromises, ...scriptPromises]);
+        return Promise.all([...stylePromises, ...scriptPromises, overlayPromise]);
+    }
+
+    // Dialogs, toast and about screen are not needed for first paint.
+    // They are fetched as an HTML fragment and injected before the UI hydrates.
+    loadOverlayMarkup(url) {
+        return fetch(url)
+            .then(response => response.text())
+            .then(html => {
+                document.body.insertAdjacentHTML('beforeend', html);
+                // translate the freshly injected elements
+                return Localization.translatePage();
+            })
+            .catch(error => console.error('Error loading overlay markup:', error));
     }
 
     loadStyleSheet(url) {
