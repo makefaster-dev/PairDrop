@@ -4,7 +4,6 @@ const relativePathsToCache = [
     './',
     'index.html',
     'manifest.json',
-    'styles/styles-main.css',
     'styles/styles-deferred.css',
     'scripts/browser-tabs-connector.js',
     'scripts/localization.js',
