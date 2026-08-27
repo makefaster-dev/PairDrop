@@ -42,7 +42,7 @@
 </head>
 
 <body translate="no">
-    <header class="row-reverse wrap opacity-0">
+    <header class="row-reverse wrap">
         <a href="#about" class="icon-button" data-i18n-key="header.about" data-i18n-attrs="title aria-label">
             <svg class="icon">
                 <use xlink:href="#info-outline"></use>
@@ -104,14 +104,14 @@
         </div>
     </header>
     <!-- Center -->
-    <div id="center" class="opacity-0">
+    <div id="center">
         <!-- Peers -->
         <x-peers class="center grow-5"></x-peers>
         <x-no-peers class="center grow fade-in no-animation-on-load" data-i18n-key="instructions.no-peers" data-i18n-attrs="data-drop-bg">
-            <h2 data-i18n-key="instructions.no-peers-title" data-i18n-attrs="text"></h2>
-            <div data-i18n-key="instructions.no-peers-subtitle" data-i18n-attrs="text"></div>
+            <h2 data-i18n-key="instructions.no-peers-title" data-i18n-attrs="text">Open PairDrop on other devices to send files</h2>
+            <div data-i18n-key="instructions.no-peers-subtitle" data-i18n-attrs="text">Pair devices or enter a public room to be discoverable on other networks</div>
         </x-no-peers>
-        <x-instructions class="grow fade-in" data-i18n-key="instructions.x-instructions" data-i18n-attrs="desktop mobile data-drop-peer data-drop-bg"></x-instructions>
+        <x-instructions class="grow fade-in" data-i18n-key="instructions.x-instructions" data-i18n-attrs="desktop mobile data-drop-peer data-drop-bg" desktop="Click to send files or right click to send a message" mobile="Tap to send files or long tap to send a message"></x-instructions>
         <div class="shr-panel panel column" hidden>
             <div class="row">
                 <div class="thumb center">
@@ -147,7 +147,7 @@
         </div>
     </div>
     <!-- Footer -->
-    <footer class="column opacity-0">
+    <footer class="column">
         <svg class="icon logo">
             <defs>
                 <linearGradient id="primaryGradient" gradientTransform="rotate(90)">
@@ -159,7 +159,7 @@
         </svg>
         <div class="column">
             <div class="known-as-wrapper">
-                <span data-i18n-key="footer.known-as" data-i18n-attrs="text"></span>
+                <span data-i18n-key="footer.known-as" data-i18n-attrs="text">You are known as:</span>
                 <div id="display-name" class="badge" data-i18n-key="footer.display-name" data-i18n-attrs="data-placeholder title" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable></div>
                 <svg class="icon edit-pen">
                     <use xlink:href="#edit-pen-icon"></use>
@@ -167,10 +167,10 @@
             </div>
             <div class="discovery-wrapper panel border row">
                 <div class="row center">
-                    <span data-i18n-key="footer.discovery" data-i18n-attrs="text"></span>
+                    <span data-i18n-key="footer.discovery" data-i18n-attrs="text">You can be discovered:</span>
                 </div>
                 <div class="row center wrap">
-                    <span class="badge badge-room-ip" data-i18n-key="footer.on-this-network" data-i18n-attrs="text title"></span>
+                    <span class="badge badge-room-ip" data-i18n-key="footer.on-this-network" data-i18n-attrs="text title">on this network</span>
                     <span class="badge badge-room-secret pointer" data-i18n-key="footer.paired-devices" data-i18n-attrs="text title" hidden></span>
                     <span class="badge badge-room-public-id pointer" data-i18n-key="footer.public-room-devices" data-i18n-attrs="title" hidden>in room IAIAI</span>
                 </div>
