@@ -36,13 +36,1195 @@
     <meta property="og:image" content="images/logo_transparent_512x512.png">
     <!-- Resources -->
     <link rel="preload" href="lang/en.json" as="fetch">
-    <link rel="preload" href="fonts/OpenSans/static/OpenSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" type="text/css" href="styles/styles-main.css">
+    <style>
+/* All styles in this sheet are needed on page load */
+
+/* Layout */
+
+html,
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    overflow-y: hidden;
+    transition: color 300ms;
+}
+
+body {
+    height: 100%;
+}
+
+html {
+    height: 100%;
+}
+
+.fw {
+    width: 100%;
+}
+
+.p-1 {
+    padding: 5px;
+}
+
+.p-2 {
+    padding: 10px;
+}
+
+.pb-0 {
+    padding-bottom: 0;
+}
+
+.mx-1 {
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.m-1 {
+    margin: 5px;
+}
+
+.cursive {
+    font-style: italic;
+}
+
+.wrap {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.wrap-reverse {
+    display: flex;
+    flex-wrap: wrap-reverse;
+}
+
+.grow {
+    display: flex;
+    flex-grow: 1;
+}
+
+.grow-2 {
+    display: flex;
+    flex-grow: 2;
+}
+
+.grow-5 {
+    display: flex;
+    flex-grow: 5;
+}
+
+.shrink {
+    display: flex;
+    flex-shrink: 1;
+}
+
+.flex {
+    display: flex;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.space-evenly {
+    justify-content: space-evenly;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.row-reverse {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.full {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+header {
+    position: relative;
+    align-items: baseline;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    width: 100vw;
+    z-index: 20;
+    top: 0;
+    right: 0;
+    min-height: 56px;
+}
+
+header.overflow-hidden {
+    overflow: hidden;
+}
+
+header:not(.overflow-expanded) {
+    height: 56px;
+}
+
+header > * {
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+header > * {
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    touch-action: manipulation;
+}
+
+header > .icon-button {
+    height: 40px;
+}
+
+header * {
+    transition: all 300ms;
+}
+
+#theme-wrapper > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* expand theme buttons */
+#theme-wrapper:not(:hover) .icon-button:not(.selected) {
+    height: 0;
+    opacity: 0;
+}
+
+#theme-wrapper:hover::before {
+    border-radius: 20px;
+    background: var(--primary-color);
+    opacity: 0.2;
+    transition: opacity 300ms;
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 120px;
+    top: 0;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #theme-wrapper:hover .icon-button:not(.selected):hover:before {
+        opacity: 0.3;
+    }
+
+    #theme-wrapper:hover .icon-button.selected::before {
+        opacity: 0.3;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #theme-wrapper:before {
+        opacity: 0.3 !important;
+        height: 40px !important;
+    }
+
+    #theme-wrapper .icon-button:before {
+        opacity: 0;
+    }
+
+    #theme-wrapper .icon-button:not(.selected) {
+        height: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    #theme-wrapper > div {
+        flex-direction: column-reverse;
+    }
+}
+
+#expand > .icon {
+    transition: transform 150ms ease-out
+}
+
+html:not([dir="rtl"]) #expand.flipped  > .icon {
+    transform: rotate(-90deg);
+}
+
+html[dir="rtl"] #expand.flipped  > .icon {
+    transform: rotate(90deg);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* Typography */
+
+/* Split by script via unicode-range so a page only downloads the glyph
+   ranges it actually renders (the subsets together cover the same glyphs
+   as the original file). */
+@font-face {
+    /* non-ASCII latin glyphs load on demand from the network */
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-latin.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-2025, U+2027-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    /* the glyphs the boot screen paints are inlined (unhinted subset) so the
+       largest text paint never waits on a font request; declared last so it
+       wins the overlap with the latin face above */
+    font-family: "Open Sans";
+    src: url(data:font/woff2;base64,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) format('woff2');
+    font-display: swap;
+    unicode-range: U+0020-007E, U+2026;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-latin-ext.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-cyrillic.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-cyrillic-ext.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-greek.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-greek-ext.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+1F00-1FFF;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-hebrew.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url('fonts/OpenSans/static/OpenSans-Medium-vietnamese.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+body {
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-variant-ligatures: common-ligatures;
+    font-kerning: normal;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    line-height: 40px;
+    margin: 0 0 4px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -.012em;
+    line-height: 32px;
+    color: var(--primary-color);}
+
+h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 16px 0;
+    color: var(--primary-color);
+}
+
+.font-subheading {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    word-break: normal;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-white {
+    color: white !important;
+}
+
+.font-body1,
+body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.font-body2 {
+    font-size: 12px;
+    line-height: 18px;
+}
+
+a,
+.icon-button {
+    text-decoration: none;
+    color: currentColor;
+    cursor: pointer;
+}
+
+input {
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    min-width: 13px;
+}
+
+x-noscript {
+    background: var(--primary-color);
+    color: white;
+    z-index: 2;
+}
+
+
+/* Icons */
+
+.icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentColor;
+}
+
+
+
+/* Shadows */
+
+[shadow="1"] {
+    box-shadow: 0 3px 4px 0 rgba(0, 0, 0, 0.14),
+        0 1px 8px 0 rgba(0, 0, 0, 0.12),
+        0 3px 3px -2px rgba(0, 0, 0, 0.4);
+}
+
+[shadow="2"] {
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+        0 1px 10px 0 rgba(0, 0, 0, 0.12),
+        0 2px 4px -1px rgba(0, 0, 0, 0.4);
+}
+
+.overflowing {
+    background:
+        /* Shadow covers */
+            linear-gradient(rgb(var(--shadow-color-cover-rgb)) 30%, rgba(var(--shadow-color-cover-rgb), 0)),
+            linear-gradient(rgba(var(--shadow-color-cover-rgb), 0), rgb(var(--shadow-color-cover-rgb)) 70%) 0 100%,
+                /* Shadows */
+            radial-gradient(farthest-side at 50% 0, rgba(var(--shadow-color-rgb), .2), rgba(var(--shadow-color-rgb), 0)),
+            radial-gradient(farthest-side at 50% 100%, rgba(var(--shadow-color-rgb), .2), rgba(var(--shadow-color-rgb), 0))
+            0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 60px, 100% 60px, 100% 24px, 100% 24px;
+    background-attachment: local, local, scroll, scroll;
+}
+
+
+/* Animations */
+
+/* Opacity for elements at keyframe 100% is set on element (default 1) */
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+    }
+}
+
+#center {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    flex-grow: 1;
+    justify-content: space-around;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    overscroll-behavior-x: none;
+}
+
+
+/* Peers  */
+
+x-peers {
+    position: relative;
+    display: flex;
+    flex-flow: row wrap;
+
+    z-index: 2;
+    transition: background-color 0.5s ease;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+    scrollbar-width: none;
+
+    --peers-per-row: 6; /* default if browser does not support :has selector */
+    --x-peers-width: min(100vw, calc(var(--peers-per-row) * (var(--peer-width) + 25px) - 16px));
+    width: var(--x-peers-width);
+}
+
+/* Empty Peers List */
+
+x-no-peers {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    height: 137px;
+    text-align: center;
+}
+
+x-no-peers h2,
+x-no-peers a {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+x-peers:not(:empty)+x-no-peers {
+    display: none;
+}
+
+x-no-peers::before {
+    color: var(--primary-color);
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -.012em;
+    line-height: 32px;
+}
+
+x-no-peers[drop-bg]::before {
+    content: attr(data-drop-bg);
+}
+
+x-no-peers[drop-bg] * {
+    display: none;
+}
+
+/* Footer */
+
+footer {
+    position: relative;
+    z-index: 2;
+    align-items: center;
+    text-align: center;
+    cursor: default;
+    margin: auto 5px 5px;
+}
+
+footer .logo {
+    --icon-size: 80px;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+    margin-top: -10px;
+}
+
+.border {
+    border: 2px solid var(--border-color);
+}
+
+.panel {
+    font-size: 14px;
+    padding: 2px;
+    background-color: rgb(var(--bg-color));
+    transition: background-color 0.5s ease;
+    min-height: 24px;
+}
+
+.panel.column {
+    border-radius: 16px;
+}
+
+.panel.row {
+    border-radius: 12px;
+}
+
+.panel > div:first-of-type {
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* You can be discovered wrapper */
+.discovery-wrapper {
+    margin: 15px auto auto;
+}
+
+.discovery-wrapper .badge {
+    word-break: keep-all;
+    margin: 2px;
+}
+
+.badge {
+    border-radius: 0.4rem;
+    padding-right: 0.3rem;
+    padding-left: 0.3em;
+    background-color: var(--badge-color);
+    color: white;
+    white-space: nowrap;
+}
+
+.badge-room-ip {
+    --badge-color: var(--primary-color);
+}
+
+.badge-room-secret {
+    --badge-color: var(--paired-device-color);
+}
+
+.badge-room-public-id {
+    --badge-color: var(--public-room-color);
+}
+
+.known-as-wrapper {
+    font-size: 16px; /* prevents auto-zoom on edit */
+}
+
+#display-name {
+    position: relative;
+    display: inline-block;
+    text-align: left;
+    border: none;
+    outline: none;
+    height: 20px;
+    max-width: 15em;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: text;
+    margin-bottom: -6px;
+    padding-bottom: 0.1rem;
+    border-radius: 1.3rem/30%;
+    border-right: solid 1rem transparent;
+    border-left: solid 1rem transparent;
+    background-clip: padding-box;
+    z-index: 1;
+}
+
+.edit-pen {
+    width: 1rem;
+    height: 1rem;
+    margin-bottom: -2px;
+    position: relative;
+}
+
+#display-name:focus::before {
+    display: none;
+}
+
+html:not([dir="rtl"]) #display-name,
+html:not([dir="rtl"]) .edit-pen {
+    margin-left: -1rem;
+}
+
+html[dir="rtl"] #display-name,
+html[dir="rtl"] .edit-pen {
+    margin-right: -1rem;
+}
+
+html[dir="rtl"] .edit-pen {
+    transform: rotateY(180deg);
+}
+
+/* Dialogs needed on page load */
+x-dialog:not([show]) x-background {
+    opacity: 0;
+}
+
+/* Button */
+
+.btn {
+    font-family: "Open Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 2px 16px 0;
+    box-sizing: border-box;
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    background: inherit;
+    color: var(--accent-color);
+    overflow: hidden;
+}
+
+.btn-small {
+    font-size: 12px;
+    line-height: 22px;
+}
+
+.btn[disabled] {
+    color: var(--btn-disabled-color);
+    cursor: not-allowed;
+}
+
+
+.btn,
+.icon-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    touch-action: manipulation;
+    border: none;
+    outline: none;
+}
+
+.btn:before,
+.icon-button:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    background-color: var(--accent-color);
+    transition: opacity 300ms;
+}
+
+.icon-button:before {
+    z-index: -1;
+}
+
+.btn:not([disabled]):hover:before,
+.icon-button:hover:before {
+    opacity: 0.3;
+}
+
+.btn[selected],
+.icon-button[selected] {
+    opacity: 0.3;
+}
+
+.btn:focus:before,
+.icon-button:focus:before {
+    opacity: 0.4;
+}
+
+.btn-round {
+    border-radius: 50%;
+}
+
+.btn-rounded {
+    border-radius: 12px;
+}
+
+.btn-small.btn-rounded {
+    border-radius: 6px;
+}
+
+.btn-grey {
+    background-color: var(--bg-color-secondary);
+}
+
+.btn-dark {
+    background-color: #262628;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: rgb(var(--bg-color));
+}
+
+button::-moz-focus-inner {
+    border: 0;
+}
+
+
+/* Icon Button */
+.icon-button {
+    width: 40px;
+    height: 40px;
+}
+
+.icon-button:before {
+    border-radius: 50%;
+}
+
+
+/* Info Animation */
+#about {
+    color: white;
+    z-index: 32;
+    overflow: hidden;
+    pointer-events: none;
+    text-align: center;
+}
+
+#about header {
+    z-index: 1;
+}
+
+#about:not(:target) header {
+    transition-delay: 400ms;
+}
+
+#about:target header {
+    transition-delay: 100ms;
+}
+
+#about > * {
+    transition: opacity 300ms ease 300ms;
+    will-change: opacity;
+    pointer-events: all;
+}
+
+#about:not(:target) > header,
+#about:not(:target) > section {
+    opacity: 0;
+    pointer-events: none;
+    transition-delay: 0s;
+}
+
+#about .logo {
+    --icon-size: 96px;
+}
+
+#about .title-wrapper {
+    display: flex;
+    align-items: baseline;
+}
+
+#about .title-wrapper > div {
+    margin-left: 0.4em;
+}
+
+#about x-background {
+    position: absolute;
+    --size: max(max(230vw, 230vh), calc(150vh + 150vw));
+    --size-half: calc(var(--size)/2);
+    top: calc(28px - var(--size-half));
+    width: var(--size);
+    height: var(--size);
+    z-index: -1;
+    background: var(--primary-color);
+    background-image: radial-gradient(circle at calc(50% - 36px), var(--primary-color) 0%, black 80%);
+    --crop-size: 0px;
+    clip-path: circle(var(--crop-size));
+    /* For clients < iOS 13.1 */
+    -webkit-clip-path: circle(var(--crop-size));
+}
+
+html:not([dir="rtl"]) #about x-background {
+    right: calc(36px - var(--size-half));
+}
+
+html[dir="rtl"] #about x-background {
+    left: calc(36px - var(--size-half));
+}
+
+
+/* Hack such that initial scale(0) isn't animated */
+#about x-background {
+    will-change: clip-path;
+    transition: clip-path 800ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+#about:target x-background {
+    --crop-size: var(--size);
+}
+
+#about .row a {
+    margin: 8px 8px -16px;
+}
+
+#about section {
+    flex-grow: 1;
+}
+
+canvas.circles {
+    width: 100vw;
+    position: absolute;
+    z-index: -10;
+    top: 0;
+    left: 0;
+}
+
+/* Generic placeholder */
+[placeholder]:empty:before {
+    content: attr(placeholder);
+}
+
+/* Toast */
+
+.toast-container {
+    padding: 0 8px 24px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+x-toast {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    min-height: 48px;
+    top: 50px;
+    max-width: 400px;
+    background-color: rgb(var(--text-color));
+    color: var(--dialog-bg-color);
+    align-items: center;
+    box-sizing: border-box;
+    padding: 8px;
+    z-index: 40;
+    transition: opacity 200ms, transform 300ms ease-out;
+    cursor: default;
+    line-height: 24px;
+    border-radius: 12px;
+    pointer-events: all;
+}
+
+x-toast.top-row {
+    top: 3px;
+}
+
+x-toast:not([show]) {
+    opacity: 0;
+    transform: translateY(calc(-100% + -55px));
+}
+
+x-toast span {
+    flex-grow: 1;
+    margin: auto 4px auto 10px
+}
+
+x-dialog[show] ~ div x-toast {
+    background-color: var(--lt-dialog-bg-color);
+    color: rgb(var(--lt-text-color));
+}
+
+/* Instructions */
+
+x-instructions {
+    display: flex;
+    position: relative;
+    opacity: 0.5;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
+    min-height: max(6vh, 40px);
+    flex-direction: column;
+    justify-content: end;
+}
+
+x-instructions:not([drop-peer]):not([drop-bg]):before {
+    content: attr(mobile);
+}
+
+x-instructions[drop-peer]:before {
+    content: attr(data-drop-peer);
+}
+
+x-instructions[drop-bg]:not([drop-peer]):before {
+    content: attr(data-drop-bg);
+}
+
+
+x-peers:empty,
+x-peers:empty~x-instructions {
+    display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    x-peer {
+        transform: scale(0.95);
+        padding: 4px;
+    }
+}
+
+/* Prevent Cumulative Layout Shift */
+
+.fade-in {
+    animation: fade-in 600ms;
+    animation-fill-mode: backwards;
+}
+
+.no-animation-on-load {
+    animation-iteration-count: 0;
+}
+
+.opacity-0 {
+    opacity: 0;
+}
+
+/* Responsive Styles */
+
+@media screen and (min-height: 800px) {
+    footer {
+        padding-bottom: 10px;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    x-instructions:not([drop-peer]):not([drop-bg]):before {
+        content: attr(desktop);
+    }
+}
+
+/* PWA Standalone styles */
+@media all and (display-mode: standalone) {
+    footer {
+        padding-bottom: 34px;
+    }
+}
+
+/* Constants */
+
+:root {
+    --icon-size: 24px;
+    --peer-width: 120px;
+    color-scheme: light dark;
+}
+
+/*
+    Color Themes
+*/
+
+/* Default colors */
+body {
+    /* Constant colors */
+    --primary-color: #4285f4;
+    --paired-device-color: #00a69c;
+    --public-room-color: #ed9d01;
+    --accent-color: var(--primary-color);
+    --ws-peer-color: #ff6b6b;
+    --btn-disabled-color: #5B5B66;
+
+    /* shadows */
+    --shadow-color-rgb: var(--text-color);
+    --shadow-color-cover-rgb: var(--bg-color);
+
+    /* Light theme colors */
+    --lt-text-color: 51,51,51;
+    --lt-dialog-bg-color: #fff;
+    --lt-bg-color: 255,255,255;
+    --lt-bg-color-secondary: #f2f2f2;
+    --lt-border-color: #757575;
+    --lt-badge-color: #757575;
+    --lt-lang-hr-color: #DDD;
+
+    --lt-shadow-color-secondary-rgb: 0,0,0;
+    --lt-shadow-color-secondary-cover-rgb: 242,242,242;
+    --lt-shadow-color-dialog-rgb: 0,0,0;
+    --lt-shadow-color-dialog-cover-rgb: 242,242,242;
+
+    /* Dark theme colors */
+    --dt-text-color: 238,238,238;
+    --dt-dialog-bg-color: #141414;
+    --dt-bg-color: 0,0,0;
+    --dt-bg-color-secondary: #262628;
+    --dt-border-color: #757575;
+    --dt-badge-color: #757575;
+    --dt-lang-hr-color: #404040;
+
+    --dt-shadow-color-secondary-rgb: 255,255,255;
+    --dt-shadow-color-secondary-cover-rgb: 38,38,38;
+    --dt-shadow-color-dialog-rgb: 255,255,255;
+    --dt-shadow-color-dialog-cover-rgb: 38,38,38;
+}
+
+/* Light theme colors */
+body {
+    --text-color: var(--lt-text-color);
+    --dialog-bg-color: var(--lt-dialog-bg-color);
+    --bg-color: var(--lt-bg-color);
+    --bg-color-secondary: var(--lt-bg-color-secondary);
+    --border-color: var(--lt-border-color);
+    --badge-color: var(--lt-badge-color);
+    --lang-hr-color: var(--lt-lang-hr-color);
+
+    --shadow-color-secondary-rgb: var(--lt-shadow-color-secondary-rgb);
+    --shadow-color-secondary-cover-rgb: var(--lt-shadow-color-secondary-cover-rgb);
+    --shadow-color-dialog-rgb: var(--lt-shadow-color-dialog-rgb);
+    --shadow-color-dialog-cover-rgb: var(--lt-shadow-color-dialog-cover-rgb);
+}
+
+/* Dark theme colors */
+body.dark-theme {
+    --text-color: var(--dt-text-color);
+    --dialog-bg-color: var(--dt-dialog-bg-color);
+    --bg-color: var(--dt-bg-color);
+    --bg-color-secondary: var(--dt-bg-color-secondary);
+    --border-color: var(--dt-border-color);
+    --badge-color: var(--dt-badge-color);
+    --lang-hr-color: var(--dt-lang-hr-color);
+
+    --shadow-color-secondary-rgb: var(--dt-shadow-color-secondary-rgb);
+    --shadow-color-secondary-cover-rgb: var(--dt-shadow-color-secondary-cover-rgb);
+    --shadow-color-dialog-rgb: var(--dt-shadow-color-dialog-rgb);
+    --shadow-color-dialog-cover-rgb: var(--dt-shadow-color-dialog-cover-rgb);
+}
+
+/* Styles for users who prefer dark mode at the OS level */
+@media (prefers-color-scheme: dark) {
+
+    /* defaults to dark theme */
+    body {
+        --text-color: var(--dt-text-color);
+        --dialog-bg-color: var(--dt-dialog-bg-color);
+        --bg-color: var(--dt-bg-color);
+        --bg-color-secondary: var(--dt-bg-color-secondary);
+        --border-color: var(--dt-border-color);
+        --badge-color: var(--dt-badge-color);
+        --lang-hr-color: var(--dt-lang-hr-color);
+
+        --shadow-color-secondary-rgb: var(--dt-shadow-color-secondary-rgb);
+        --shadow-color-secondary-cover-rgb: var(--dt-shadow-color-secondary-cover-rgb);
+        --shadow-color-dialog-rgb: var(--dt-shadow-color-dialog-rgb);
+        --shadow-color-dialog-cover-rgb: var(--dt-shadow-color-dialog-cover-rgb);
+    }
+
+
+    /* Override dark mode with light mode styles if the user decides to swap */
+    body.light-theme {
+        --text-color: var(--lt-text-color);
+        --dialog-bg-color: var(--lt-dialog-bg-color);
+        --bg-color: var(--lt-bg-color);
+        --bg-color-secondary: var(--lt-bg-color-secondary);
+        --border-color: var(--lt-border-color);
+        --badge-color: var(--lt-badge-color);
+        --lang-hr-color: var(--lt-lang-hr-color);
+
+        --shadow-color-secondary-rgb: var(--lt-shadow-color-secondary-rgb);
+        --shadow-color-secondary-cover-rgb: var(--lt-shadow-color-secondary-cover-rgb);
+        --shadow-color-dialog-rgb: var(--lt-shadow-color-dialog-rgb);
+        --shadow-color-dialog-cover-rgb: var(--lt-shadow-color-dialog-cover-rgb);
+    }
+}
+
+/* Colored Elements */
+body {
+    color: rgb(var(--text-color));
+    background-color: rgb(var(--bg-color));
+    transition: background-color 0.5s ease;
+}
+
+/* Gradient for wifi-tether icon */
+#primaryGradient .start-color {
+    stop-color: var(--primary-color);
+}
+
+@supports (stop-color: color-mix(in srgb, blue 50%, black)) {
+    #primaryGradient .start-color {
+        stop-color: color-mix(in srgb, var(--primary-color) 80%, white);
+    }
+}
+
+#primaryGradient .stop-color {
+    stop-color: var(--primary-color);
+}
+
+
+/*
+    Edge specific styles
+*/
+@supports (-ms-ime-align: auto) {
+
+    html,
+    body {
+        overflow: hidden;
+    }
+}
+
+/*
+    Browser specific styles
+*/
+
+body {
+    /* mobile viewport bug fix */
+    min-height: -moz-available;          /* WebKit-based browsers will ignore this. */
+    min-height: -webkit-fill-available;  /* Mozilla-based browsers will ignore this. */
+    min-height: fill-available;
+}
+
+html {
+    min-height: -moz-available;          /* WebKit-based browsers will ignore this. */
+    min-height: -webkit-fill-available;  /* Mozilla-based browsers will ignore this. */
+    min-height: fill-available;
+}
+
+/* webkit scrollbar style*/
+
+::-webkit-scrollbar{
+    width: 0;
+    height: 0;
+}
+
+::-webkit-scrollbar-thumb{
+    background: #bfbfbf;
+    border-radius: 4px;
+}
+
+::-moz-selection,
+::selection {
+    color: black;
+    background: var(--primary-color);
+}
+
+/* make elements with attribute contenteditable editable on older iOS devices.
+See note here: https://developer.mozilla.org/en-US/docs/Web/CSS/user-select */
+[contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+
+    </style>
     <link rel="manifest" href="manifest.json">
 </head>
 
 <body translate="no">
-    <header class="row-reverse wrap opacity-0">
+    <header class="row-reverse wrap">
         <a href="#about" class="icon-button" data-i18n-key="header.about" data-i18n-attrs="title aria-label">
             <svg class="icon">
                 <use xlink:href="#info-outline"></use>
@@ -104,14 +1286,14 @@
         </div>
     </header>
     <!-- Center -->
-    <div id="center" class="opacity-0">
+    <div id="center">
         <!-- Peers -->
         <x-peers class="center grow-5"></x-peers>
         <x-no-peers class="center grow fade-in no-animation-on-load" data-i18n-key="instructions.no-peers" data-i18n-attrs="data-drop-bg">
-            <h2 data-i18n-key="instructions.no-peers-title" data-i18n-attrs="text"></h2>
-            <div data-i18n-key="instructions.no-peers-subtitle" data-i18n-attrs="text"></div>
+            <h2 data-i18n-key="instructions.no-peers-title" data-i18n-attrs="text">Open PairDrop on other devices to send files</h2>
+            <div data-i18n-key="instructions.no-peers-subtitle" data-i18n-attrs="text">Pair devices or enter a public room to be discoverable on other networks</div>
         </x-no-peers>
-        <x-instructions class="grow fade-in" data-i18n-key="instructions.x-instructions" data-i18n-attrs="desktop mobile data-drop-peer data-drop-bg"></x-instructions>
+        <x-instructions class="grow fade-in" data-i18n-key="instructions.x-instructions" data-i18n-attrs="desktop mobile data-drop-peer data-drop-bg" desktop="Click to send files or right click to send a message" mobile="Tap to send files or long tap to send a message"></x-instructions>
         <div class="shr-panel panel column" hidden>
             <div class="row">
                 <div class="thumb center">
@@ -147,7 +1329,7 @@
         </div>
     </div>
     <!-- Footer -->
-    <footer class="column opacity-0">
+    <footer class="column">
         <svg class="icon logo">
             <defs>
                 <linearGradient id="primaryGradient" gradientTransform="rotate(90)">
@@ -159,7 +1341,7 @@
         </svg>
         <div class="column">
             <div class="known-as-wrapper">
-                <span data-i18n-key="footer.known-as" data-i18n-attrs="text"></span>
+                <span data-i18n-key="footer.known-as" data-i18n-attrs="text">You are known as:</span>
                 <div id="display-name" class="badge" data-i18n-key="footer.display-name" data-i18n-attrs="data-placeholder title" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable></div>
                 <svg class="icon edit-pen">
                     <use xlink:href="#edit-pen-icon"></use>
@@ -167,555 +1349,17 @@
             </div>
             <div class="discovery-wrapper panel border row">
                 <div class="row center">
-                    <span data-i18n-key="footer.discovery" data-i18n-attrs="text"></span>
+                    <span data-i18n-key="footer.discovery" data-i18n-attrs="text">You can be discovered:</span>
                 </div>
                 <div class="row center wrap">
-                    <span class="badge badge-room-ip" data-i18n-key="footer.on-this-network" data-i18n-attrs="text title"></span>
+                    <span class="badge badge-room-ip" data-i18n-key="footer.on-this-network" data-i18n-attrs="text title">on this network</span>
                     <span class="badge badge-room-secret pointer" data-i18n-key="footer.paired-devices" data-i18n-attrs="text title" hidden></span>
                     <span class="badge badge-room-public-id pointer" data-i18n-key="footer.public-room-devices" data-i18n-attrs="title" hidden>in room IAIAI</span>
                 </div>
             </div>
         </div>
     </footer>
-    <!-- Language Select Dialog -->
-    <x-dialog id="language-select-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title" data-i18n-key="dialogs.language-selector-title" data-i18n-attrs="text"></h2>
-                </div>
-                <div class="language-buttons p2">
-                    <button class="btn fw wrap">
-                        <span data-i18n-key="dialogs.system-language" data-i18n-attrs="text"></span>
-                    </button>
-                    <button class="btn fw wrap" value="ar">
-                        <span lang="ar" dir="rtl">العربية</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Arabic)</span>
-                    </button>
-                    <button class="btn fw wrap" value="be">
-                        <span lang="be">беларуская</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Belarusian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="nb">
-                        <span lang="nb">Bokmål</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Norwegian Bokmål)</span>
-                    </button>
-                    <button class="btn fw wrap" value="bg">
-                        <span lang="bg">български</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Bulgarian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ca">
-                        <span lang="ca">Català</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Catalan)</span>
-                    </button>
-                    <button class="btn fw wrap" value="cs">
-                        <span lang="cs">Čeština</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Czech)</span>
-                    </button>
-                    <button class="btn fw wrap" value="da">
-                        <span lang="da">Dansk</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Danish)</span>
-                    </button>
-                    <button class="btn fw wrap" value="de">
-                        <span lang="de">Deutsch</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(German)</span>
-                    </button>
-                    <button class="btn fw wrap" value="en">
-                        <span lang="en">English</span>
-                    </button>
-                    <button class="btn fw wrap" value="es">
-                        <span lang="es">Español</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Spanish)</span>
-                    </button>
-                    <button class="btn fw wrap" value="et">
-                        <span lang="et">Eesti</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Estonian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="eu">
-                        <span lang="eu">Euskara</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Basque)</span>
-                    </button>
-                    <button class="btn fw wrap" value="fa">
-                        <span lang="fa" dir="rtl">فارسی</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Persian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="fr">
-                        <span lang="fr">Français</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(French)</span>
-                    </button>
-                    <button class="btn fw wrap" value="id">
-                        <span lang="id">Bahasa Indonesia</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Indonesian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="it">
-                        <span lang="it">Italiano</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Italian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="he">
-                        <span lang="he" dir="rtl">עִבְרִית</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Hebrew)</span>
-                    </button>
-                    <button class="btn fw wrap" value="kn">
-                        <span lang="kn">ಕನ್ನಡ</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Kannada)</span>
-                    </button>
-                    <button class="btn fw wrap" value="hu">
-                        <span lang="hu">Magyar</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Hungarian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="nl">
-                        <span lang="nl">Nederlands</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Dutch)</span>
-                    </button>
-                    <button class="btn fw wrap" value="nn">
-                        <span lang="nn">Norsk</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Norwegian Nynorsk)</span>
-                    </button>
-                    <button class="btn fw wrap" value="pl">
-                        <span lang="pl">Polski</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Polish)</span>
-                    </button>
-                    <button class="btn fw wrap" value="pt-BR">
-                        <span lang="pt-BR">Português do Brasil</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Brazilian Portuguese)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ro">
-                        <span lang="ro">Română</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Romanian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ru">
-                        <span lang="ru">Русский язык</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Russian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="sk">
-                        <span lang="sk">Slovenčina</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Slovak)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ta">
-                        <span lang="ta">தமிழ்</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Tamil)</span>
-                    </button>
-                    <button class="btn fw wrap" value="tr">
-                        <span lang="tr">Türkçe</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Turkish)</span>
-                    </button>
-                    <button class="btn fw wrap" value="uk">
-                        <span lang="uk">Українська</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Ukrainian)</span>
-                    </button>
-                    <button class="btn fw wrap" value="zh-CN">
-                        <span lang="zh-CN">汉语</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Simplified Chinese)</span>
-                    </button>
-                    <button class="btn fw wrap" value="zh-HK">
-                        <span lang="zh-HK">中文</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Hant Script)</span>
-                    </button>
-                    <button class="btn fw wrap" value="zh-TW">
-                        <span lang="zh-TW">漢語</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Traditional Chinese)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ja">
-                        <span lang="ja">日本語</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Japanese)</span>
-                    </button>
-                    <button class="btn fw wrap" value="ko">
-                        <span lang="ko">한국어</span>
-                        <span>&nbsp;&nbsp;-&nbsp;&nbsp;</span>
-                        <span>(Korean)</span>
-                    </button>
-                </div>
-                <div class="center row-reverse btn-row wrap">
-                    <button class="btn btn-rounded btn-grey" type="button" data-i18n-key="dialogs.close" data-i18n-attrs="text" close></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- Pair Device Dialog -->
-    <x-dialog id="pair-device-dialog">
-        <form action="#">
-            <x-background class="full center text-center">
-                <x-paper shadow="2">
-                    <div class="row center p-2">
-                        <h2 class="dialog-title" data-i18n-key="dialogs.pair-devices-title" data-i18n-attrs="text"></h2>
-                    </div>
-                    <div class="row center p-2">
-                        <div class="column">
-                            <div class="center key-qr-code pointer" data-i18n-key="dialogs.pair-devices-qr-code" data-i18n-attrs="title"></div>
-                            <h1 class="center key" dir="ltr">000 000</h1>
-                            <p class="center text-center key-instructions">
-                                <span class="font-subheading" data-i18n-key="dialogs.input-key-on-this-device" data-i18n-attrs="text"></span>
-                                <span class="font-subheading" data-i18n-key="dialogs.scan-qr-code" data-i18n-attrs="text"></span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="hr-note">
-                        <hr>
-                        <div>
-                            <span data-i18n-key="dialogs.hr-or" data-i18n-attrs="text"></span>
-                        </div>
-                    </div>
-                    <div class="row center p-2">
-                        <div class="column fw">
-                            <div class="input-key-container six-chars" dir="ltr">
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-1" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus contenteditable placeholder disabled>
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-2" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-3" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-4" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-5" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="tel" class="textarea center" aria-label="pair-key-char-6" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                            </div>
-                            <p class="font-subheading center text-center" data-i18n-key="dialogs.enter-key-from-another-device" data-i18n-attrs="text"></p>
-                        </div>
-                    </div>
-                    <div class="btn-row row-reverse wrap">
-                        <button class="btn btn-rounded btn-grey" type="submit" data-i18n-key="dialogs.pair" data-i18n-attrs="text" disabled></button>
-                        <button class="btn btn-rounded btn-grey" type="button" data-i18n-key="dialogs.cancel" data-i18n-attrs="text" close></button>
-                    </div>
-                </x-paper>
-            </x-background>
-        </form>
-    </x-dialog>
-    <!-- Edit Paired Devices Dialog -->
-    <x-dialog id="edit-paired-devices-dialog">
-        <form action="#">
-            <x-background class="full center text-center">
-                <x-paper shadow="2">
-                    <div class="row center p-2">
-                        <h2 class="dialog-title" data-i18n-key="dialogs.edit-paired-devices-title" data-i18n-attrs="text"></h2>
-                    </div>
-                    <div class="paired-devices-wrapper" data-i18n-key="dialogs.paired-devices-wrapper" data-i18n-attrs="data-empty"></div>
-                    <div class="row center p-2">
-                        <div class="font-subheading">
-                            <span data-i18n-key="dialogs.auto-accept-instructions-1" data-i18n-attrs="text"></span>
-                            <u data-i18n-key="dialogs.auto-accept" data-i18n-attrs="text"></u>
-                            <span data-i18n-key="dialogs.auto-accept-instructions-2" data-i18n-attrs="text"></span>
-                        </div>
-                    </div>
-                    <div class="center row-reverse btn-row wrap">
-                        <button class="btn btn-rounded btn-grey" type="button" data-i18n-key="dialogs.close" data-i18n-attrs="text" close></button>
-                    </div>
-                </x-paper>
-            </x-background>
-        </form>
-    </x-dialog>
-    <!-- Public Room Dialog -->
-    <x-dialog id="public-room-dialog">
-        <form action="#">
-            <x-background class="full center text-center">
-                <x-paper shadow="2">
-                    <div class="row center p-2">
-                        <h2 class="dialog-title" data-i18n-key="dialogs.temporary-public-room-title" data-i18n-attrs="text"></h2>
-                    </div>
-                    <div class="row center p-2">
-                        <div class="column">
-                            <div class="center key-qr-code pointer" data-i18n-key="dialogs.public-room-qr-code" data-i18n-attrs="title"></div>
-                            <h1 class="center key" dir="ltr"></h1>
-                            <p class="center text-center key-instructions">
-                                <span class="font-subheading" data-i18n-key="dialogs.input-room-id-on-another-device" data-i18n-attrs="text"></span>
-                                <span class="font-subheading" data-i18n-key="dialogs.scan-qr-code" data-i18n-attrs="text"></span>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="hr-note">
-                        <hr>
-                        <div>
-                            <span data-i18n-key="dialogs.hr-or" data-i18n-attrs="text"></span>
-                        </div>
-                    </div>
-                    <div class="row center p-2">
-                        <div class="column fw">
-                            <div class="input-key-container" dir="ltr">
-                                <input type="text" class="textarea center" aria-label="room-id-char-1" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus contenteditable placeholder disabled>
-                                <input type="text" class="textarea center" aria-label="room-id-char-2" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="text" class="textarea center" aria-label="room-id-char-3" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="text" class="textarea center" aria-label="room-id-char-4" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                                <input type="text" class="textarea center" aria-label="room-id-char-5" maxlength="1" autocorrect="off" autocomplete="off" autocapitalize="none" spellcheck="false" contenteditable placeholder disabled>
-                            </div>
-                            <p class="font-subheading center text-center" data-i18n-key="dialogs.enter-room-id-from-another-device" data-i18n-attrs="text"></p>
-                        </div>
-                    </div>
-                    <div class="center row-reverse btn-row wrap">
-                        <div class="row-reverse wrap grow-2">
-                            <button class="btn btn-rounded btn-grey" type="submit" data-i18n-key="dialogs.join" data-i18n-attrs="text" disabled></button>
-                            <button class="btn btn-rounded btn-grey leave-room" type="button" data-i18n-key="dialogs.leave" data-i18n-attrs="text"></button>
-                        </div>
-                        <button class="btn btn-rounded btn-grey" type="button" data-i18n-key="dialogs.close" data-i18n-attrs="text" close></button>
-                    </div>
-                </x-paper>
-            </x-background>
-        </form>
-    </x-dialog>
-    <!-- Receive Request Dialog -->
-    <x-dialog id="receive-request-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title"></h2>
-                </div>
-                <div class="row center p-2">
-                    <div class="column center file-description">
-                        <div>
-                            <span class="display-name badge"></span>
-                            <span data-i18n-key="dialogs.would-like-to-share" data-i18n-attrs="text"></span>
-                        </div>
-                        <div class="row file-name">
-                            <span class="file-stem"></span>
-                            <span class="file-extension"></span>
-                        </div>
-                        <div class="row file-other">
-                        </div>
-                        <div class="row font-body2 file-size"></div>
-                    </div>
-                </div>
-                <div class="center file-preview"></div>
-                <div class="row-reverse center btn-row wrap">
-                    <button id="accept-request" class="btn btn-rounded btn-grey" title="ENTER" data-i18n-key="dialogs.accept" data-i18n-attrs="text" autofocus disabled></button>
-                    <button id="decline-request" class="btn btn-rounded btn-grey" title="ESCAPE" data-i18n-key="dialogs.decline" data-i18n-attrs="text"></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- Receive File Dialog -->
-    <x-dialog id="receive-file-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title"></h2>
-                </div>
-                <div class="row center p-2">
-                    <div class="column center file-description">
-                        <div>
-                            <span class="display-name badge"></span>
-                            <span data-i18n-key="dialogs.has-sent" data-i18n-attrs="text"></span>
-                        </div>
-                        <div class="row file-name">
-                            <span class="file-stem"></span>
-                            <span class="file-extension"></span>
-                        </div>
-                        <div class="row file-other">
-                        </div>
-                        <div class="row font-body2 file-size"></div>
-                    </div>
-                </div>
-                <div class="center file-preview"></div>
-                <div class="row-reverse center btn-row wrap">
-                    <button id="share-btn" class="btn btn-rounded btn-grey" data-i18n-key="dialogs.share" data-i18n-attrs="text" hidden></button>
-                    <button id="download-btn" class="btn btn-rounded btn-grey" data-i18n-key="dialogs.download" data-i18n-attrs="text" autofocus disabled></button>
-                    <button class="btn btn-rounded btn-grey" data-i18n-key="dialogs.close" data-i18n-attrs="text" close></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- Send Text Dialog -->
-    <x-dialog id="send-text-dialog">
-        <form action="#">
-            <x-background class="full center">
-                <x-paper shadow="2">
-                    <div class="row center p-2">
-                        <h2 class="dialog-title" data-i18n-key="dialogs.send-message-title" data-i18n-attrs="text"></h2>
-                    </div>
-                    <div class="row center p-2 display-name-wrapper">
-                        <div class="column">
-                            <div class="text-center">
-                                <span data-i18n-key="dialogs.send-message-to" data-i18n-attrs="text"></span>
-                                <span class="display-name badge"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row p-2">
-                        <div class="column fw">
-                            <div class="fw textarea" role="textbox" data-i18n-key="dialogs.message" data-i18n-attrs="title placeholder" autofocus contenteditable></div>
-                        </div>
-                    </div>
-                    <div class="btn-row row-reverse wrap">
-                        <button class="btn btn-rounded btn-grey" type="submit" title="CTRL/⌘ + ENTER" data-i18n-key="dialogs.send" data-i18n-attrs="text" disabled></button>
-                        <button class="btn btn-rounded btn-grey" type="button" title="ESCAPE" data-i18n-key="dialogs.cancel" data-i18n-attrs="text" close></button>
-                    </div>
-                </x-paper>
-            </x-background>
-        </form>
-    </x-dialog>
-    <!-- Receive Text Dialog -->
-    <x-dialog id="receive-text-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title" class="text-center" data-i18n-key="dialogs.receive-text-title" data-i18n-attrs="text"></h2>
-                </div>
-                <div class="row center p-2 display-name-wrapper">
-                    <div class="text-center">
-                        <span class="display-name badge"></span>
-                        <span data-i18n-key="dialogs.has-sent" data-i18n-attrs="text"></span>
-                    </div>
-                </div>
-                <div class="row center p-2">
-                    <div class="column fw">
-                        <div id="text" class="textarea"></div>
-                    </div>
-                </div>
-                <div class="row-reverse center btn-row wrap">
-                    <button id="copy" class="btn btn-rounded btn-grey" title="CTRL/⌘ + C" data-i18n-key="dialogs.copy" data-i18n-attrs="text"></button>
-                    <button id="close" class="btn btn-rounded btn-grey" title="ESCAPE" data-i18n-key="dialogs.close" data-i18n-attrs="text"></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- Share Text Dialog -->
-    <x-dialog id="share-text-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title" data-i18n-key="dialogs.share-text-title" data-i18n-attrs="text"></h2>
-                </div>
-                <div class="row center p-2 pb-0">
-                    <div class="column">
-                        <div class="text-center">
-                            <span data-i18n-key="dialogs.share-text-subtitle" data-i18n-attrs="text"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="row p-2">
-                    <div class="column fw">
-                        <div class="fw textarea" role="textbox" data-i18n-key="dialogs.message" data-i18n-attrs="title placeholder" contenteditable></div>
-                    </div>
-                </div>
-                <div class="row p-2 center">
-                    <span class="mx-1" data-i18n-key="dialogs.share-text-checkbox" data-i18n-attrs="text"></span>
-                    <label class="pointer switch mx-1">
-                        <input type="checkbox">
-                        <div class="slider round"></div>
-                    </label>
-                </div>
-                <div class="btn-row row-reverse wrap">
-                    <button class="btn btn-rounded btn-grey" type="submit" title="CTRL/⌘ + ENTER" data-i18n-key="dialogs.approve" data-i18n-attrs="text" autofocus disabled></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- base64 Paste Dialog -->
-    <x-dialog id="base64-paste-dialog">
-        <x-background class="full center">
-            <x-paper shadow="2">
-                <div class="row center p-2">
-                    <h2 class="dialog-title"></h2>
-                </div>
-                <div class="row p-2">
-                    <button class="btn btn-rounded btn-grey center" id="base64-paste-btn" title="Paste"></button>
-                    <div class="textarea" title="CMD/⌘ + V" contenteditable hidden></div>
-                </div>
-                <div class="row-reverse center btn-row wrap">
-                    <button class="btn btn-rounded btn-grey" data-i18n-key="dialogs.close" data-i18n-attrs="text" close></button>
-                </div>
-            </x-paper>
-        </x-background>
-    </x-dialog>
-    <!-- Toast -->
-    <div class="toast-container full center">
-        <x-toast id="toast" shadow="1">
-            <span class="center text-center"></span>
-            <div class="icon-button" data-i18n-key="dialogs.close-toast" data-i18n-attrs="title">
-                <svg class="icon">
-                    <use xlink:href="#close-icon"></use>
-                </svg>
-            </div>
-        </x-toast>
-    </div>
-    <!-- About Page -->
-    <x-about id="about" class="full center column">
-        <header class="row-reverse">
-            <a href="#" class="close icon-button" data-i18n-key="about.close-about" data-i18n-attrs="aria-label">
-                <svg class="icon">
-                    <use xlink:href="#close-icon"></use>
-                </svg>
-            </a>
-        </header>
-        <section class="center column">
-            <svg class="icon logo">
-                <use xlink:href="#wifi-tethering"></use>
-            </svg>
-            <div class="title-wrapper" dir="ltr">
-                <h1>PairDrop</h1>
-                <div class="font-subheading">v1.11.2</div>
-            </div>
-            <div class="font-subheading" data-i18n-key="about.claim" data-i18n-attrs="text"></div>
-            <div class="row">
-                <a class="icon-button" target="_blank" href="https://github.com/schlagmichdoch/pairdrop" rel="noreferrer" data-i18n-key="about.github" data-i18n-attrs="title">
-                    <svg class="icon">
-                        <use xlink:href="#github"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="donation-btn" target="_blank" href="https://www.buymeacoffee.com/pairdrop" rel="noreferrer" data-i18n-key="about.buy-me-a-coffee" data-i18n-attrs="title">
-                    <svg class="icon">
-                        <use xlink:href="#donation"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="x-twitter-btn" target="_blank" href="https://x.com/intent/tweet?text=https%3A%2F%2Fpairdrop.net%20by%20https%3A%2F%2Fgithub.com%2Fschlagmichdoch%2F&amp;" rel="noreferrer" data-i18n-key="about.tweet" data-i18n-attrs="title">
-                    <svg class="icon">
-                        <use xlink:href="#x-twitter"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="mastodon-btn" target="_blank" rel="noreferrer" data-i18n-key="about.mastodon" data-i18n-attrs="title" hidden>
-                    <svg class="icon">
-                        <use xlink:href="#mastodon"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="bluesky-btn" target="_blank" rel="noreferrer" data-i18n-key="about.bluesky" data-i18n-attrs="title" hidden>
-                    <svg class="icon">
-                        <use xlink:href="#bluesky"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="custom-btn" target="_blank" rel="noreferrer" data-i18n-key="about.custom" data-i18n-attrs="title" hidden>
-                    <svg class="icon">
-                        <use xlink:href="#custom"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" id="privacypolicy-btn" target="_blank" rel="noreferrer" data-i18n-key="about.privacypolicy" data-i18n-attrs="title" hidden>
-                    <svg class="icon">
-                        <use xlink:href="#privacypolicy"></use>
-                    </svg>
-                </a>
-                <a class="icon-button" target="_blank" href="https://github.com/schlagmichdoch/pairdrop/blob/master/docs/faq.md" rel="noreferrer" data-i18n-key="about.faq" data-i18n-attrs="title">
-                    <svg class="icon">
-                        <use xlink:href="#help-outline"></use>
-                    </svg>
-                </a>
-            </div>
-        </section>
-        <x-background></x-background>
-    </x-about>
+    <!-- Dialogs, toast and about screen load as a fragment after first paint (overlays.html) -->
     <canvas class="circles opacity-0"></canvas>
     <!-- SVG Icon Library -->
     <svg style="display: none;">
